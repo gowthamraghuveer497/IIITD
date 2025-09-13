@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CarbonTrue — Integrated Carbon Credit Marketplace</title>
+<style>
+  body {
+    margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #101820; color: #dbeafe; scroll-behavior: smooth;
+  }
+  .navbar {
+    display: flex; justify-content: space-between; align-items: center; background: #102040; padding: 1rem 2rem; position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    display: flex; align-items: center; cursor: default;
+  }
+  .logo img { height: 60px; width: auto; }
+  .logo-text {
+    font-size: 1.7rem; font-weight: bold; color: #38b6ff; letter-spacing: 2px; margin-left: 1rem;
+  }
+  .menu {
+    list-style: none; display: flex; gap: 2rem; margin: 0; padding: 0;
+  }
+  .menu li a {
+    text-decoration: none; color: #dbeafe; font-weight: 500; transition: color 0.2s;
+  }
+  .menu li a:hover {
+    color: #38b6ff;
+  }
+  .hero {
+    background: linear-gradient(120deg, #171b36 60%, #38b6ff 100%);
+    text-align: center; padding: 5rem 2rem 3rem 2rem;
+  }
+  .hero-img {
+    display: block; margin: 0 auto 2rem auto; height: 120px; width: auto;
+  }
+  .hero h1 {
+    font-size: 3rem; color: #38b6ff; margin-bottom: 0.6rem; letter-spacing: 3px;
+  }
+  .hero p {
+    color: #dbeafe; font-size: 1.3rem; margin-bottom: 2rem;
+  }
+  .cta-btn {
+    display: inline-block; padding: 0.7rem 2rem; background: #38b6ff; color: #102040; font-weight: bold; border-radius: 30px; text-decoration: none; box-shadow: 0 2px 10px #38b6ff40;
+    transition: background 0.2s; cursor: pointer; border: none; font-size: 1rem;
+  }
+  .cta-btn:hover {
+    background: #1766a3; color: #fff;
+  }
+  .info-section {
+    margin: 3rem auto; max-width: 700px; background: #182036; border-radius: 12px; padding: 2rem; box-shadow: 0 0 16px #38b6ff20;
+  }
+  .info-section h2 {
+    color: #38b6ff; margin-bottom: 1rem; font-size: 2rem;
+  }
+  .info-section p {
+    color: #dbeafe; font-size: 1.1rem; line-height: 1.6;
+  }
+  #features-section {
+    max-width: 700px; margin: 3rem auto 4rem auto; background: #182036; border-radius: 12px; padding: 2rem; box-shadow: 0 0 16px #38b6ff20; display: none;
+  }
+  #features-section h2 {
+    color: #38b6ff; margin-bottom: 1.2rem; font-size: 2rem; text-align: center;
+  }
+  #features-list {
+    list-style: none; padding-left: 0; font-size: 1.15rem; line-height: 1.5; color: #dbeafe;
+  }
+  #features-list li {
+    background: #121a2d; border-left: 5px solid #38b6ff; border-radius: 6px; margin-bottom: 1.2rem; padding: 1rem 1.2rem;
+  }
+  footer.footer {
+    text-align: center; padding: 2rem 1rem; color: #dbeafe; background: #102040; font-size: 1rem; margin-top: 3rem; border-top: 1px solid #191a24;
+  }
+  .export-container {
+    text-align: center; margin: 2rem 0 4rem 0;
+  }
+  audio {
+    display: none;
+  }
+  #audioControls {
+    position: fixed; top: 50%; left: 20px; transform: translateY(-50%);
+    background: #182036cc; border-radius: 12px; box-shadow: 0 0 10px #38b6ffcc; padding: 15px 8px;
+    display: flex; flex-direction: column; align-items: center; gap: 20px; width: 48px; z-index: 200;
+    user-select: none; cursor: pointer;
+  }
+  #playPauseBtn {
+    background: #38b6ff; border: none; border-radius: 50%; width: 38px; height: 38px; color: #102040;
+    font-size: 20px; font-weight: bold; display: flex; justify-content: center; align-items: center; transition: background-color 0.3s; user-select: none;
+  }
+  #playPauseBtn:hover {
+    background: #1766a3; color: #fff;
+  }
+  #volumeRange {
+    writing-mode: bt-lr; -webkit-appearance: slider-vertical; width: 28px; height: 150px;
+    background: transparent; cursor: pointer; border-radius: 10px;
+  }
+  #volumeRange::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #102040; cursor: pointer; border: 2px solid #dbeafe; margin-top: -5px;
+  }
+  #volumeRange::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%; background: #102040; cursor: pointer; border: 2px solid #dbeafe;
+  }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo" aria-label="CarbonTrue logo and branding">
+    <img src="CC_LOGO.jpg" alt="CarbonTrue logo" />
+    <span class="logo-text">CarbonTrue</span>
+  </div>
+  <ul class="menu">
+    <li><a href="#about">What We Are Doing</a></li>
+    <li><a href="#why">Why We Are Doing It</a></li>
+    <li><a href="#goal">Our Main Goal</a></li>
+  </ul>
+</nav>
+
+<header class="hero" role="banner">
+  <img src="CC_LOGO.jpg" alt="CarbonTrue logo" class="hero-img"/>
+  <h1>CarbonTrue</h1>
+  <p>Integrated, Transparent Carbon Credit Marketplace</p>
+  <button id="learnMoreBtn" class="cta-btn" aria-controls="features-section" aria-expanded="false">Learn More</button>
+</header>
+
+<section class="info-section" id="about">
+  <h2>What We Are Doing</h2>
+  <p>We are building an integrated, transparent platform that bridges <strong>verified carbon credit sellers</strong> with <strong>corporate buyers</strong>, automating verification, trading, and compliance reporting to foster trusted climate action.</p>
+</section>
+
+<section class="info-section" id="why">
+  <h2>Why We Are Doing It</h2>
+  <p>Fragmented markets, opaque verification, and inefficient reporting undermine genuine carbon neutrality efforts, risking <strong>greenwashing</strong>, regulatory penalties, and delayed climate progress.</p>
+</section>
+
+<section class="info-section" id="goal">
+  <h2>Our Main Goal</h2>
+  <p>To empower organizations to achieve <strong>authentic carbon neutrality</strong> with confidence and compliance, accelerating global climate impact through scalable technology and market transparency.</p>
+</section>
+
+<section id="features-section" aria-live="polite" aria-label="Key features of CarbonTrue platform">
+  <h2>Key Features</h2>
+  <ul id="features-list">
+    <li><strong>Automated calculation</strong> of emissions and matching with suitable offsets.</li>
+    <li><strong>Verification transparency</strong> using digital methods (satellite data, public ledgers).</li>
+    <li><strong>Regulatory compliant reporting</strong> that adapts as standards change.</li>
+    <li><strong>User dashboard</strong> for progress tracking, audit logs, and public-facing metrics.</li>
+  </ul>
+</section>
+
+<div class="export-container">
+  <button class="cta-btn" id="exportBtn">Export this page as HTML</button>
+  <p>Share link: <a href="https://carbontru.biz" target="_blank" rel="noopener noreferrer">https://carbontru.biz</a></p>
+</div>
+
+<footer class="footer">
+  © 2025 CarbonTrue | Accelerating Climate Impact
+</footer>
+
+<audio id="backgroundAudio" src="y2mate--Don-Toliver-NEW-DROP-Official-Audio.mp3" autoplay loop muted></audio>
+
+<div id="audioControls" aria-label="Audio controls" role="region" aria-live="polite">
+  <button id="playPauseBtn" aria-label="Pause audio">❚❚</button>
+  <input type="range" id="volumeRange" min="0" max="1" step="0.05" value="0" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" />
+</div>
+
+<script>
+  const learnMoreBtn = document.getElementById('learnMoreBtn');
+  const featuresSection = document.getElementById('features-section');
+  const audio = document.getElementById('backgroundAudio');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const volumeRange = document.getElementById('volumeRange');
+
+  learnMoreBtn.addEventListener('click', () => {
+    const isVisible = featuresSection.style.display === 'block';
+    featuresSection.style.display = isVisible ? 'none' : 'block';
+    learnMoreBtn.setAttribute('aria-expanded', !isVisible);
+    if (!isVisible) {
+      featuresSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
+  audio.volume = 0;
+  audio.muted = false;
+  volumeRange.value = audio.volume;
+
+  playPauseBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play();
+      playPauseBtn.textContent = '❚❚';
+      playPauseBtn.setAttribute('aria-label', 'Pause audio');
+    } else {
+      audio.pause();
+      playPauseBtn.textContent = '▶';
+      playPauseBtn.setAttribute('aria-label', 'Play audio');
+    }
+  });
+
+  volumeRange.addEventListener('input', (e) => {
+    const vol = parseFloat(e.target.value);
+    audio.volume = vol;
+    audio.muted = vol === 0;
+    e.target.setAttribute('aria-valuenow', vol);
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const doctype = "<!DOCTYPE html>\n";
+    const html = document.documentElement.outerHTML;
+    const fullHtml = doctype + html;
+    const blob = new Blob([fullHtml], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'carbontrue.html';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+</script>
+</body>
+</html>
